@@ -1,6 +1,6 @@
 # Cafe Kiosk Frontend
 
-A browser-based cafe ordering interface and administrator menu-management page developed for **산업수학Ⅰ** (*Industrial Mathematics I*).
+A browser-based cafe ordering interface and an administrator menu management page completed for **산업수학Ⅰ** (*Industrial Mathematics I*).
 
 > This is an educational course prototype and is not an official Korea University service.
 
@@ -11,7 +11,7 @@ This project provides two browser-based interfaces:
 - A customer-facing kiosk for browsing menu items, managing an order, selecting a simulated payment method, and viewing a receipt
 - An administrator page for creating, editing, and deleting menu items
 
-The frontend communicates with a REST API through the Fetch API.
+The frontend communicates with a REST API using the Fetch API.
 
 ## Screenshots
 
@@ -44,7 +44,7 @@ The administrator interface supports adding menu items with a name, price, categ
 - Increases, decreases, and removes item quantities
 - Calculates the total quantity and price
 - Resets the current order
-- Provides simulated card, cash, and KakaoPay options
+- Provides simulated card, cash, and KakaoPay payment options
 - Submits order data and displays a receipt
 
 ### Administrator Page
@@ -60,7 +60,7 @@ The administrator interface supports adding menu items with a name, price, categ
 
 This public repository contains only the frontend code from the course project.
 
-The server, database, and REST API infrastructure were provided as course materials and are not included here. My work focused on the customer-facing kiosk interface, browser-side order state, administrator interface, and API integration.
+The server, database, and REST API infrastructure were provided as course materials and are not included here. My work focused on implementing the customer-facing kiosk, client-side order state management, administrator interface, and API integration.
 
 ## Technologies
 
@@ -116,7 +116,7 @@ Username: admin
 Password: admin
 ```
 
-This is a hard-coded demonstration flow for opening the administrator page. It is not a secure authentication system.
+This is a hard-coded demonstration login for accessing the administrator page. It is not a secure authentication system.
 
 ## What I Learned
 
