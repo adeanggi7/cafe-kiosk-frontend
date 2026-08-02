@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kiosk</title>
+    <link rel="stylesheet" href="index.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <!-- 05월 07일 4번 과제
+     <link> 태그는 HTML 문서와 외부 리소스를 연결할 때 사용한다. 
+    rel="stylesheet"는 연결할 파일이 CSS 스타일시트임을 의미하고, href에는 불러올 CSS 파일의 경로를 작성한다.
+    Font Awesome은 아이콘 라이브러리로, <head> 영역에 Font Awesome 주소를 연결하면,
+    브라우저가 해당 CSS 파일을 불러오고, HTML에서 지정한 아이콘 클래스명을 해석해 아이콘을 화면에 표시한다.
+    -->
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/ko/thumb/3/34/고려대학교_로고.svg/500px-고려대학교_로고.svg.png"
+          alt="Korea University logo"
+        />
+      </div>
+
+      <div class="header-title">
+        <h1>고대 카페</h1>
+        <p>맛있는 커피와 디저트를 즐겨보세요!</p>
+      </div>
+
+      <button class="admin-login-button" id="adminLoginBtn" type="button">
+        <i class="fa-solid fa-user-gear"></i>
+        관리자
+      </button>
+    </header>
+
+    <div id="loginModal" class="login-modal">
+      <div class="login-content">
+        <button class="close-button" id="closeButton" type="button">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="login-header">
+          <div class="login-icon">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h2>관리자 로그인</h2>
+          <p>관리자 계정으로 로그인하면 메뉴 관리 페이지로 이동합니다.</p>
+        </div>
+
+        <form id="loginForm" class="login-form">
+          <div class="form-control">
+            <label for="username">사용자명</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-user"></i>
+              <input
+                type="text"
+                id="username"
+                placeholder="사용자명을 입력하세요"
+                autocomplete="username"
+              />
+            </div>
+          </div>
+
+          <div class="form-control">
+            <label for="password">비밀번호</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-key"></i>
+              <input
+                type="password"
+                id="password"
+                placeholder="비밀번호를 입력하세요"
+                autocomplete="current-password"
+              />
+            </div>
+          </div>
+
+          <button class="login-button" type="submit">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            로그인
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="paymentModal" class="payment-modal">
+      <div class="payment-content">
+        <button class="close-payment" id="closePMT" type="button">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div id="paymentStep">
+          <div class="payment-header">
+            <h2>
+              <i class="fa-solid fa-credit-card"></i>
+              결제 방법 선택
+            </h2>
+            <p>결제할 방법을 선택해주세요.</p>
+          </div>
+
+          <div class="payment-methods">
+            <button class="payment-method-button" type="button" data-method="카드결제">
+              <i class="fa-solid fa-credit-card"></i>
+              <span>카드결제</span>
+            </button>
+
+            <button class="payment-method-button" type="button" data-method="현금결제">
+              <i class="fa-solid fa-money-bill-wave"></i>
+              <span>현금결제</span>
+            </button>
+
+            <button class="payment-method-button" type="button" data-method="카카오페이">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+              <span>카카오페이</span>
+            </button>
+          </div>
+
+          <button id="paymentConfirmBtn" class="payment-confirm-button" type="button">
+            결제 확인
+          </button>
+        </div>
+
+        <div id="receiptStep" style="display: none">
+          <div class="receipt-header">
+            <h2>
+              <i class="fa-solid fa-receipt"></i>
+              영수증
+            </h2>
+            <p>주문이 완료되었습니다. 감사합니다!</p>
+          </div>
+
+          <div class="receipt-info">
+            <div>
+              <span>주문번호:</span>
+              <strong id="receiptOrderId">-</strong>
+            </div>
+            <div>
+              <span>주문시간:</span>
+              <strong id="receiptOrderTime">-</strong>
+            </div>
+            <div>
+              <span>결제방법:</span>
+              <strong id="receiptPaymentMethod">-</strong>
+            </div>
+          </div>
+
+          <div class="receipt-items" id="receiptItems"></div>
+
+          <div class="receipt-total">
+            <span>총 금액:</span>
+            <strong id="receiptTotalPrice">₩0</strong>
+          </div>
+
+          <button id="newOrderButton" class="new-order-button" type="button">새로운 주문</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="kiosk-layout">
+      <section class="menu-section">
+        <div class="category-buttons" id="categoryButtons"></div>
+        <div class="menu-list" id="menuList"></div>
+      </section>
+
+      <section class="order-section">
+        <h2>
+          <i class="fa-solid fa-cart-shopping"></i>
+          주문 내역
+        </h2>
+
+        <div class="order-list" id="orderList">
+          <p class="empty-order">선택한 메뉴가 없습니다</p>
+        </div>
+
+        <div class="order-summary">
+          <div>
+            <span>총 수량:</span>
+            <strong id="totalQuantity">0</strong>
+          </div>
+          <div>
+            <span>총 금액:</span>
+            <strong id="totalPrice">₩0</strong>
+          </div>
+        </div>
+
+        <div class="order-buttons">
+          <button id="resetButton" class="reset-button">초기화</button>
+          <button id="paymentButton" class="payment-button">결제하기</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="index.js"></script>
+  </body>
+</html>

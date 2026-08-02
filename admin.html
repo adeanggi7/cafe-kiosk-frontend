@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>관리자 페이지</title>
+    <link rel="stylesheet" href="admin.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="admin-header">
+      <h1>관리자 페이지 입니다.</h1>
+
+      <a class="order-page-button" href="index.html">
+        <i class="fas fa-store"></i>
+        주문하기
+      </a>
+    </div>
+
+    <div class="menu-management">
+      <div class="menu-title">
+        <span>
+          <i class="fas fa-utensils"></i>
+          메뉴관리
+        </span>
+        <button class="add-menu-button" id="addMenuBtn" type="button">
+          <i class="fas fa-plus"></i>
+          메뉴추가
+        </button>
+      </div>
+      <div class="menu-list" id="menuList"></div>
+    </div>
+
+    <div class="menu-modal" id="addMenuModal">
+      <div class="modal-content">
+        <form id="addMenuForm">
+          <div class="modal-header">
+            <h2 id="menuModalTitle">메뉴 추가</h2>
+            <button type="button" id="closeAddMenuButton" class="close-button">×</button>
+          </div>
+
+          <div class="form-control">
+            <label for="menuName">메뉴 이름</label>
+            <input type="text" id="menuName" placeholder="예: 아메리카노" required />
+          </div>
+
+          <div class="form-control">
+            <label for="menuPrice">가격 (₩)</label>
+            <input type="number" id="menuPrice" placeholder="예: 4500" required />
+          </div>
+
+          <div class="form-control">
+            <label for="menuCategory">카테고리</label>
+            <select id="menuCategory" required>
+              <option value="">선택하세요</option>
+            </select>
+          </div>
+
+          <div class="form-control" id="customCategoryControl" style="display: none">
+            <label for="customCategory">새 카테고리</label>
+            <input type="text" id="customCategory" placeholder="예: bakery" />
+          </div>
+
+          <div class="form-control">
+            <label for="menuImage">이미지 URL</label>
+            <input type="text" id="menuImage" placeholder="이미지 URL 입력 선택사항" />
+          </div>
+
+          <button type="submit" class="submit-button" id="menuSubmitButton">메뉴 추가</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+  </body>
+</html>
